@@ -41,6 +41,7 @@ I will focus primarily on Android. While most of the concepts will apply to othe
   + v8 to Native object pointers
   + Wrapping
   + Per Isolate Data
+  + FunctionTemplates as Global
 
 * JNI
   + Initialization
@@ -51,7 +52,7 @@ I will focus primarily on Android. While most of the concepts will apply to othe
   + Defining a Global template
   + Adding a loop
   + A sample RequestAnimationFrame
-  + Calling a javascript function from Native
+  + Calling a javascript functions from Native
 
 * Garbage Collection
   + Preventing objects collection. Persistent and Eternal.
