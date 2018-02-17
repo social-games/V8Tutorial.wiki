@@ -48,6 +48,10 @@ I will focus primarily on Android. While most of the concepts will apply to othe
   + Attaching VM
   + Isolate and threading
 
+* Exception handling
+  + TryCatch
+  + Isolate's AddMessageListener
+
 * A more Advanced sample
   + Defining a Global template
   + Adding a loop
