@@ -47,3 +47,4 @@ APP_ABI := armeabi-v7a
 
 The project directory structure should be something like this:
 
+![Project folder structure](images/project-structure.png)
