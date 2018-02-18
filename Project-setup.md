@@ -4,7 +4,7 @@ In the compilation process, we created some libraries: lib_v8base.a, lib_inspect
 For simplicity, this example will not need the inspector and will use the no-snapshot library version. Using any of the snapshot libs, will make no difference at runtime, but will make a difference in initialisation times.
 E.g. in my nexus 5x, no snapshot takes around 400ms to initialise an Isolate and a Context, and around 30 millis with snapshot. The external snapshot and snapshot differ in that the external snapshot must be explicitly loaded (.bin files in the compilation output), and snapshot library is a static lib file of roughly 1Mb in size, that will be linked with the final .so file binary instead of externally loaded. Bear in mind that snapshot libs, internal or external, would require you to supply some extra native code for reading the Natives (.bin) files. Hence the no-snapshot approach for a basic example.
 
-# Android.mk
+## Android.mk
 
 ```
 LOCAL_PATH := $(call my-dir)
@@ -37,7 +37,7 @@ include $(BUILD_SHARED_LIBRARY)
 # $(call import-add-path,$(LOCAL_PATH))
 ```
 
-# Application.mk
+## Application.mk
 
 ```
 APP_STL := c++_static
