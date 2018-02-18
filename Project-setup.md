@@ -1,25 +1,30 @@
 Android project configuration boils down to defining a proper Android.mk file.
 
-In the compilation process, we created some libraries: lib_v8base.a, lib_inspector.a and some snapshot related libs.
-For simplicity, this example will not need the inspector and will use the no-snapshot library version. Using any of the snapshot libs, will make no difference at runtime, but will make a difference in initialisation times.
-E.g. in my nexus 5x, no snapshot takes around 400ms to initialise an Isolate and a Context, and around 30 millis with snapshot. The external snapshot and snapshot differ in that the external snapshot must be explicitly loaded (.bin files in the compilation output), and snapshot library is a static lib file of roughly 1Mb in size, that will be linked with the final .so file binary instead of externally loaded. Bear in mind that snapshot libs, internal or external, would require you to supply some extra native code for reading the Natives (.bin) files. Hence the no-snapshot approach for a basic example.
+In the compilation process, we created a bunch of different libraries such as `lib_v8base.a`, `lib_inspector.a` and some snapshot related libs.
+
+For simplicity, this example will not need the inspector and will use the `no-snapshot` library version. 
+
+Using any of the snapshot libs, will make no difference at runtime, but will make a difference in initialisation times. E.g. in my nexus 5x, no snapshot takes around 400ms to initialise an Isolate and a Context, and around 30 milliseconds with the snapshot version. The external snapshot and snapshot differ in that the external snapshot must be explicitly loaded (generated .bin files in the compilation output), and snapshot library is a static lib file of roughly 1Mb in size, that will be linked with the final .so file binary instead of needing externally loaded files. Bear in mind that snapshot libs, internal or external, would require you to supply some extra native code for reading the Natives (.bin) files. Hence the no-snapshot approach for a basic example.
+
+We'll describe each element for the project configuration:
 
 ## Android.mk
 
 ```
 LOCAL_PATH := $(call my-dir)
 
+# define v8 library
 include $(CLEAR_VARS)
 LOCAL_MODULE := libv8_base
 LOCAL_SRC_FILES := $(TARGET_ARCH_ABI)/libv8_base.a
 include $(PREBUILT_STATIC_LIBRARY)
 
+# define nosnapshot lib
 include $(CLEAR_VARS)
 LOCAL_MODULE := libv8_snapshot
 LOCAL_SRC_FILES := $(TARGET_ARCH_ABI)/libv8_nosnapshot.a
 include $(PREBUILT_STATIC_LIBRARY)
 
-# local
 include $(CLEAR_VARS)
 
 LOCAL_CFLAGS := -std=c++11
@@ -28,13 +33,15 @@ LOCAL_STATIC_LIBRARIES := v8_base v8_nosnapshot
 
 LOCAL_C_INCLUDES := $(LOCAL_PATH)/include
 
+# it everything works, the compilation process would product a v8tutorial.so file.
 LOCAL_MODULE := v8tutorial
+
+# define what native files must be compiled.
 LOCAL_SRC_FILES := main.cc
 LOCAL_LDLIBS := -llog -lGLESv2 -landroid
 
+# generate a shared lib (.so file).
 include $(BUILD_SHARED_LIBRARY)
-
-# $(call import-add-path,$(LOCAL_PATH))
 ```
 
 ## Application.mk
@@ -53,7 +60,7 @@ The project directory structure should be something like this:
 
 ## Gradle
 
-Lastly, add a product flavour to your `build.gradle` file, by adding to its android section:
+Lastly, add a `product flavour` and a `flavourDimension` to your `build.gradle` file. Add something like following to the gradle's `android` section:
 
 ```
 flavorDimensions "tutorial"
