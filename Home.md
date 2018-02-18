@@ -8,8 +8,7 @@ I will focus primarily on Android. While most of the concepts will apply to othe
 
 ## Index
 
-* v8 Compilation. 
-  + (5.x and above).
+* [v8 Compilation.](Compilation) 
 
 * Android project setup. 
   + Libraries, files, folder structure, etc.
