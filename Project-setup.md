@@ -45,6 +45,27 @@ APP_PLATFORM := android-14
 APP_ABI := armeabi-v7a
 ```
 
+## Project structure
+
 The project directory structure should be something like this:
 
 ![Project folder structure](images/project-structure.png)
+
+## Gradle
+
+Lastly, add a product flavour to your `build.gradle` file, by adding to its android section:
+
+```
+flavorDimensions "tutorial"
+
+productFlavors {
+    create("arm7") {
+        dimension "tutorial"
+        ndk {
+            abiFilters = ["armeabi-v7a"]
+        }
+    }
+}
+```
+
+With this, you should be able to compile an android app with v8 embedded in it.
