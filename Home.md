@@ -11,7 +11,6 @@ I will focus primarily on Android. While most of the concepts will apply to othe
 * [v8 Compilation.](Compilation) 
 
 * [Android project setup.](Project-setup)
-  + Libraries, files, folder structure, etc.
 
 * First 1O1 Android sample, initialisation.
   + Snapshots 
