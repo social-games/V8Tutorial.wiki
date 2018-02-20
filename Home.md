@@ -12,8 +12,7 @@ I will focus primarily on Android. While most of the concepts will apply to othe
 
 * [Android project setup.](Project-setup)
 
-* First 1O1 Android sample, initialisation.
-  + Snapshots 
+* [First 1O1 Android sample, initialisation](https://github.com/social-games/V8Tutorial/blob/master/sample0/README.md).
 
 * Core concepts
   + Isolate, Context, Scope, Handles, Global, etc.
